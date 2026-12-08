@@ -1,0 +1,25 @@
+{
+  "name": "Harmonix — مراجعة المواد",
+  "short_name": "Harmonix",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/harmonix/revision8/",
+  "scope": "/harmonix/revision8/",
+  "display": "standalone",
+  "background_color": "#191410",
+  "theme_color": "#191410",
+  "icons": [
+    {
+      "src": "./assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
