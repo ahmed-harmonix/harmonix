@@ -1,7 +1,7 @@
 // Harmonix revision site worker (revision2 mount).
 // Navigation is network-first so a new build shows up immediately; the
 // content-hashed assets are stale-while-revalidate so the site still opens offline.
-const CACHE = 'harmonix-revision2-v1';
+const CACHE = 'harmonix-revision2-v2';
 const SHELL = ['./', './index.html'];
 
 self.addEventListener('install', (event) => {
