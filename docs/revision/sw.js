@@ -1,4 +1,4 @@
-const CACHE = 'harmonix-revision-v1';
+const CACHE = 'harmonix-revision-v2';
 const ASSETS = ['./', './index.html', './assets/app.js', './assets/app.css'];
 
 self.addEventListener('install', (event) => {
