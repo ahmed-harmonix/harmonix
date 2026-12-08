@@ -1,0 +1,72 @@
+/* Tokens: the app sets the raw palette (--ds-background-*, --ds-foreground-*);
+   these aliases are what the components and the app's own CSS refer to. */
+:root {
+    --ds-page: var(--ds-background-1, #191410);
+    --ds-raised: var(--ds-background-2, #0e0b08);
+    --ds-ink: var(--ds-foreground-1, #f8f2e4);
+    --ds-ink-2: var(--ds-foreground-2, rgb(248 242 228 / .76));
+    --ds-ink-3: var(--ds-foreground-3, rgb(248 242 228 / .55));
+    --ds-red: #e5484d;
+    --font-ui: -apple-system, BlinkMacSystemFont, "SF Arabic", "Segoe UI", Tahoma, "Noto Sans Arabic", sans-serif;
+}
+
+html, body { font-family: var(--font-ui); color: var(--ds-ink); -webkit-text-size-adjust: 100%; }
+* { box-sizing: border-box; }
+
+.file-card { max-width: 1040px; margin: 0 auto; padding: 16px 16px 40px; }
+
+.file-group { border: 1px solid var(--ds-hairline, rgb(226 176 74 / .2)); border-radius: 18px; padding: 16px 16px 18px; margin: 14px 0; background: color-mix(in srgb, var(--ds-background-2) 55%, transparent); }
+.file-group-head { margin-bottom: 10px; }
+.file-group-label { font-size: 12px; letter-spacing: .04em; color: var(--mu-a, #e2b04a); font-weight: 600; margin-bottom: 4px; }
+.file-group-heading { font-size: 19px; font-weight: 800; color: var(--ds-ink); line-height: 1.35; }
+
+.file-p { margin: 10px 0; font-size: 15.5px; line-height: 1.8; color: var(--ds-ink-2); }
+.file-p b, .file-p strong { color: var(--ds-ink); }
+.file-caption { margin: 8px 0 0; font-size: 12.5px; line-height: 1.7; color: var(--ds-ink-3); }
+.file-closing { margin: 24px 4px 0; font-size: 12.5px; line-height: 1.7; color: var(--ds-ink-3); text-align: center; }
+.file-link { color: var(--mu-c, var(--ds-teal)); text-decoration: underline; text-underline-offset: 2px; }
+
+.file-callout { border: 1px solid var(--ds-hairline, rgb(226 176 74 / .2)); border-radius: 14px; padding: 12px 14px; margin: 12px 0; font-size: 14px; line-height: 1.75; color: var(--ds-ink-2); background: color-mix(in srgb, var(--ds-background-3) 18%, transparent); }
+.file-callout[data-tone="warning"] { border-color: color-mix(in srgb, var(--mu-a, #e2b04a) 55%, transparent); background: color-mix(in srgb, var(--mu-a, #e2b04a) 10%, transparent); }
+.file-callout[data-tone="danger"] { border-color: color-mix(in srgb, var(--ds-red) 60%, transparent); background: color-mix(in srgb, var(--ds-red) 10%, transparent); }
+.file-callout[data-tone="ok"] { border-color: color-mix(in srgb, var(--mu-c, #35e0b8) 55%, transparent); background: color-mix(in srgb, var(--mu-c, #35e0b8) 9%, transparent); }
+.file-callout-title { font-weight: 700; color: var(--ds-ink); margin-bottom: 4px; font-size: 14.5px; }
+
+.file-facts { margin: 10px 0 0; display: grid; gap: 8px; }
+.file-fact { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 10px; align-items: baseline; }
+.file-fact dt { font-size: 13px; color: var(--ds-ink-3); }
+.file-fact dd { margin: 0; font-size: 14.5px; font-weight: 600; color: var(--ds-ink); }
+
+.file-rows { margin: 10px 0 0; }
+.file-row { display: flex; align-items: baseline; gap: 10px; padding: 9px 0; border-top: 1px solid var(--ds-hairline, rgb(226 176 74 / .2)); }
+.file-row:first-child { border-top: 0; }
+.file-row-num { flex: 0 0 auto; font-size: 12px; color: var(--ds-ink-3); min-width: 14px; }
+.file-row-text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.file-row-name { font-weight: 600; font-size: 14.5px; color: var(--ds-ink); }
+.file-row-detail { font-size: 12.5px; color: var(--ds-ink-3); }
+.file-row-value { flex: 0 0 auto; font-weight: 700; font-size: 14px; color: var(--mu-c, var(--ds-teal)); }
+
+.file-control-label { display: block; font-size: 12.5px; color: var(--ds-ink-3); margin: 12px 0 6px; }
+.file-choice-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 8px; }
+.file-choice-btn { appearance: none; font: inherit; font-size: 14px; min-height: 40px; padding: 8px 10px; border-radius: 11px; border: 1px solid var(--ds-hairline, rgb(226 176 74 / .2)); background: color-mix(in srgb, var(--ds-background-3) 14%, transparent); color: var(--ds-ink-2); cursor: pointer; }
+.file-choice-btn[data-selected="1"] { background: linear-gradient(180deg, var(--mu-gold1, #fff1c1), var(--mu-gold2, #e2b04a)); color: #241a06; border-color: transparent; font-weight: 700; }
+
+.file-field { display: block; margin: 10px 0; }
+.file-input { width: 100%; font: inherit; font-size: 15px; min-height: 44px; padding: 10px 12px; border-radius: 11px; border: 1px solid var(--ds-hairline, rgb(226 176 74 / .2)); background: color-mix(in srgb, var(--ds-background-2) 70%, transparent); color: var(--ds-ink); }
+.file-slider { display: flex; align-items: center; gap: 12px; }
+.file-slider input { flex: 1 1 auto; accent-color: var(--mu-a, #e2b04a); min-height: 32px; }
+.file-slider-value { flex: 0 0 auto; font-size: 13px; color: var(--ds-ink-2); font-weight: 600; }
+
+.file-button { appearance: none; font: inherit; font-size: 14.5px; font-weight: 600; min-height: 44px; padding: 10px 16px; border-radius: 12px; border: 1px solid var(--ds-hairline, rgb(226 176 74 / .2)); background: color-mix(in srgb, var(--ds-background-3) 16%, transparent); color: var(--ds-ink); cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.file-button[data-variant="primary"] { background: linear-gradient(180deg, var(--mu-gold1, #fff1c1), var(--mu-gold2, #e2b04a)); color: #241a06; border-color: transparent; }
+.file-button[data-variant="ghost"] { background: transparent; border-color: transparent; color: var(--ds-ink-2); }
+.file-button:disabled { opacity: .5; }
+
+.file-close { appearance: none; width: 32px; height: 32px; min-width: 32px; display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 8px; background: transparent; color: var(--ds-ink-2); cursor: pointer; }
+.file-close:hover { background: var(--ds-hover-strong, rgb(226 176 74 / .16)); color: var(--ds-ink); }
+
+@media (min-width: 720px) {
+    .file-card { padding: 24px 24px 48px; }
+    .file-facts { grid-template-columns: 1fr 1fr; column-gap: 24px; }
+    .file-fact { grid-template-columns: 140px 1fr; }
+}
