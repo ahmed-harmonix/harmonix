@@ -1,0 +1,8 @@
+<!doctype html><html><body><iframe id="f" src="./index.html" width="390" height="844"></iframe>
+<script>const f=document.getElementById('f');f.addEventListener('load',()=>{setTimeout(()=>{
+ const d=f.contentDocument; const dr=d.querySelector('.drawer');
+ if(dr){dr.style.transition='none';dr.setAttribute('data-open','true');}
+ const dev=d.querySelector('.drawer-dev');
+ const kids=[...(dr?dr.children:[])].map(x=>x.className);
+ document.body.setAttribute('data-r',JSON.stringify({dev: dev? dev.textContent.trim(): null, isLast: dr&&dr.lastElementChild===dev, kids}));
+},2500);});</script></body></html>

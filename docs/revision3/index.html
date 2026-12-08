@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Harmonix — مراجعة المواد</title>
+    <meta name="description" content="مراجعة مواد كلية التربية النوعية: بطاقات، أسئلة بتصحيح لحظي، وامتحان كامل لكل مادة." />
+    <meta name="theme-color" content="#14100c" />
+    <link rel="icon" href="./assets/icon-512.png" sizes="512x512" />
+    <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="stylesheet" href="./assets/app.f12196b6.css" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script defer src="./dev.js"></script>
+    <script type="module" src="./assets/app.c1a11068.js"></script>
+    <script>
+      if ('serviceWorker' in navigator) {
+        var hadWorker = !!navigator.serviceWorker.controller;
+        window.addEventListener('load', function () {
+          // updateViaCache none: always revalidate sw.js, so a new build is never
+          // pinned by the browser's HTTP cache. The extra update() runs the check
+          // now instead of on the next navigation.
+          navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
+            .then(function (reg) { return reg.update(); })
+            .catch(function () {});
+        });
+        // A new worker taking over means a new build is cached: refresh this tab once.
+        navigator.serviceWorker.addEventListener('controllerchange', function () {
+          if (!hadWorker) return;
+          try { if (sessionStorage.getItem('sw-reloaded') === '1') return; sessionStorage.setItem('sw-reloaded', '1'); } catch (e) { return; }
+          location.reload();
+        });
+      }
+    </script>
+  </body>
+</html>
