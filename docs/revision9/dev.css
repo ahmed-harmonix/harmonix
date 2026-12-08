@@ -1,0 +1,25 @@
+/* "التواصل مع المطور" — taken from the Harmonix contact card, in the revision palette. */
+.back-row{margin:0 0 14px}
+.back{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border:1px solid var(--line);border-radius:999px;color:var(--ink-2);text-decoration:none;font-size:12.5px}
+.back:hover{border-color:var(--line-2);color:var(--ink)}
+
+.contact-card{padding:26px 18px 22px;text-align:center}
+.contact-card .card-label,.contact-card .card-heading{text-align:start}
+
+.dev{display:flex;flex-direction:column;align-items:center;gap:6px;margin:18px 0 4px;text-align:center}
+.dev-logo{filter:drop-shadow(0 8px 22px rgb(0 0 0/.5))}
+.dev-name{font-family:var(--font-brand);font-size:26px;font-weight:700;letter-spacing:.03em;line-height:1.4;direction:ltr;
+  background:linear-gradient(100deg,var(--gold-hi),var(--gold) 50%,var(--gold-lo));-webkit-background-clip:text;background-clip:text;color:transparent}
+.dev-role{margin:0;font-size:12px;color:var(--ink-3);letter-spacing:.02em}
+.contact-intro{margin:14px auto 0;max-width:34ch;font-size:13.5px;line-height:1.95;color:var(--ink-2)}
+
+.contact-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:20px 0 4px}
+.contact-btn{display:inline-flex;align-items:center;gap:10px;padding:12px 20px;min-height:48px;border-radius:999px;text-decoration:none;
+  font-weight:700;font-size:13.5px;color:#241a06;
+  background:linear-gradient(135deg,var(--gold-hi),var(--gold) 55%,var(--gold-lo));
+  box-shadow:0 6px 18px rgb(201 169 97/.28);transition:transform .12s ease,box-shadow .15s ease}
+.contact-btn:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgb(201 169 97/.34)}
+.contact-btn:active{transform:scale(.97)}
+.contact-btn svg{width:22px;height:22px}
+.contact-btn.wa{background:linear-gradient(135deg,#8df2cb,#25d366 55%,#128c46);color:#04240f;box-shadow:0 6px 18px #25d36659}
+.contact-btn.wa:hover{box-shadow:0 10px 24px #25d36673}
