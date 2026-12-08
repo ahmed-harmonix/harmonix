@@ -1,6 +1,14 @@
 // Harmonix service worker: caches the whole app so it opens without a network.
-const CACHE = 'harmonix-v2';
+// Scope is /harmonix/ and it also covers the apps nested under it, so every
+// handler below stays inside this app's own paths and leaves siblings alone.
+const CACHE = 'harmonix-v3';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
+
+// True only for this app's own pages, not for a nested app such as ./revision/.
+function isOwnPath(pathname) {
+    const scopePath = new URL(self.registration.scope).pathname;
+    return pathname === scopePath || pathname === scopePath + 'index.html';
+}
 
 // Cache the shell, then the hashed JS/CSS that index.html points at, so the
 // first visit is enough for the app to open offline.
@@ -33,6 +41,8 @@ self.addEventListener('fetch', (event) => {
     if (req.method !== 'GET') return;
     const url = new URL(req.url);
     if (url.origin !== self.location.origin) return;
+    // Nested apps under this scope (./revision/) have their own worker; hands off.
+    if (!isOwnPath(url.pathname) && !url.pathname.startsWith(new URL('./assets/', self.registration.scope).pathname)) return;
 
     if (req.mode === 'navigate') {
         event.respondWith((async () => {
