@@ -1,13 +1,23 @@
-// Harmonix service worker: caches the app shell so it opens without a network.
-const CACHE = 'harmonix-v1';
+// Harmonix service worker: caches the whole app so it opens without a network.
+const CACHE = 'harmonix-v2';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 
+// Cache the shell, then the hashed JS/CSS that index.html points at, so the
+// first visit is enough for the app to open offline.
+async function precache() {
+    const cache = await caches.open(CACHE);
+    await cache.addAll(SHELL);
+    try {
+        const res = await fetch('./index.html', { cache: 'reload' });
+        const html = await res.text();
+        const refs = [...html.matchAll(/(?:src|href)="([^"]+)"/g)].map((m) => m[1])
+            .filter((u) => !/^(https?:|data:|#)/.test(u));
+        await Promise.all(refs.map((u) => cache.add(new URL(u, self.registration.scope).href).catch(() => {})));
+    } catch (e) { /* offline install: the shell above is still cached */ }
+}
+
 self.addEventListener('install', (event) => {
-    event.waitUntil((async () => {
-        const cache = await caches.open(CACHE);
-        await cache.addAll(SHELL);
-        self.skipWaiting();
-    })());
+    event.waitUntil(precache().then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (event) => {
