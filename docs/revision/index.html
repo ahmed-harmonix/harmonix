@@ -9,15 +9,27 @@
     <link rel="icon" href="./assets/icon-512.png" sizes="512x512" />
     <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png" />
     <link rel="manifest" href="./manifest.webmanifest" />
-    <link rel="stylesheet" href="./assets/app.css" />
+    <link rel="stylesheet" href="./assets/app.18db20e7.css" />
   </head>
   <body>
     <div id="root"></div>
-    <script type="module" src="./assets/app.js"></script>
+    <script type="module" src="./assets/app.e3182239.js"></script>
     <script>
       if ('serviceWorker' in navigator) {
+        var hadWorker = !!navigator.serviceWorker.controller;
         window.addEventListener('load', function () {
-          navigator.serviceWorker.register('./sw.js').catch(function () {});
+          // updateViaCache none: always revalidate sw.js, so a new build is never
+          // pinned by the browser's HTTP cache. The extra update() runs the check
+          // now instead of on the next navigation.
+          navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
+            .then(function (reg) { return reg.update(); })
+            .catch(function () {});
+        });
+        // A new worker taking over means a new build is cached: refresh this tab once.
+        navigator.serviceWorker.addEventListener('controllerchange', function () {
+          if (!hadWorker) return;
+          try { if (sessionStorage.getItem('sw-reloaded') === '1') return; sessionStorage.setItem('sw-reloaded', '1'); } catch (e) { return; }
+          location.reload();
         });
       }
     </script>
